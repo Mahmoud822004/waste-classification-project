@@ -1,4 +1,3 @@
-
 # 🗑️ Waste Classification System
 
 **CNN Feature Extraction + SVM / KNN Classification**

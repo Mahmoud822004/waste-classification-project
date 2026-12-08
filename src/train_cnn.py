@@ -36,26 +36,28 @@ RANDOM_STATE = 42
 def load_dataset(data_dir):
     X, y = [], []
 
-    for label, cls in enumerate(CLASS_NAMES):
+    for label, cls in enumerate(CLASS_NAMES): # covert class names to numbers
         class_dir = os.path.join(data_dir, cls)
         images = glob(os.path.join(class_dir, "*"))
 
         for img_path in tqdm(images, desc=f"Loading {cls}"):
             try:
+                #Safely skips corrupted images
                 img = cv2.imread(img_path)
                 if img is None:
                     continue
                 img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
                 img = cv2.resize(img, IMG_SIZE)
                 img = img.astype(np.float32) / 255.0
+                #store image and label
                 X.append(img)
                 y.append(label)
             except:
                 continue
-
+    # convert lists to numpy arrays
     return np.array(X), np.array(y)
 
-
+#load dataset and shoe how many images were loaded
 print("\n[INFO] Loading dataset...")
 X, y = load_dataset(DATA_DIR)
 
